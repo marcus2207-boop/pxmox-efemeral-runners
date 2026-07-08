@@ -1,0 +1,13 @@
+[Unit]
+Description=Poll GitHub and spawn ephemeral Proxmox LXC runners for profile %i
+Documentation=file:/opt/pxmox-efemeral-runners/docs/RUNBOOK.md
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+EnvironmentFile=/etc/pxmox-ephemeral-runners/%i.env
+ExecStart=/opt/pxmox-efemeral-runners/scripts/gha-runners/poll-and-spawn.sh
+KillMode=process
+User=root
+Group=root
